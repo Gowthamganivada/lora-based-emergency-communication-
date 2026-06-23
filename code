@@ -1,0 +1,86 @@
+ #include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <Keypad.h>
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+
+const byte ROWS = 4;
+const byte COLS = 4;
+char keys[ROWS][COLS] = {
+  {'1','2','3','A'},
+  {'4','5','6','B'},
+  {'7','8','9','C'},
+  {'*','0','#','D'}
+};
+
+byte rowPins[ROWS] = {2, 3, 4, 5};
+byte colPins[COLS] = {6, 7, 8, 9};
+Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
+
+void setup() {
+  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  display.clearDisplay();
+  display.setTextSize(2);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0,0);
+  display.println("msg from  gowtham");
+  display.display();
+  delay(1500);
+}
+
+void loop() {
+  char key = keypad.getKey();
+  if (key) {
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setCursor(0,0);
+    if (key == '1') {
+      display.println("Safe. All clear.");
+    }
+    else if (key == '2') {
+      display.println("EMERGENCY!");
+      display.println("Need assistance!");
+    }
+    else if (key == '3') {
+      display.println("Battery Low.");
+      display.println("Help Needed.");
+    }
+    else if (key == '4') {
+      display.println("Proceed to");
+      display.println("Checkpoint.");
+    }
+    else if (key == '5') {
+      display.println("Medical");
+      display.println("Required.");
+    }
+    else if (key == '6') {
+      display.println("Food/Water Needed");
+    }
+    else if (key == '7') {
+      display.println("Signal Weak.");
+      display.println("Relocating...");
+    }
+    else if (key == '8') {
+      display.println("System OK.");
+    }
+    else if (key == '9') {
+      display.println("Team Connected.");
+    }
+    else if (key == '0') {
+      display.println("Awaiting");
+      display.println("Instructions.");
+    }
+    else {
+      display.println("Other Key Pressed");
+    }
+    display.display();
+    delay(12000);  
+    display.clearDisplay();
+    display.setCursor(0,0);
+    display.println("Keypad to OLED");
+    display.display();
+  }
+}
